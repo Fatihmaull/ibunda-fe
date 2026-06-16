@@ -69,7 +69,14 @@ npm run lint       # eslint
 ## Submission
 
 - **Live URL:** https://ibunda-tau.vercel.app
-- **GitLab:** push this repo and invite `@adnanimamhidayat` and `@febridk` as reviewers.
+- **GitLab:** create a new project on GitLab, then push:
+
+```bash
+git remote add origin https://gitlab.com/<your-username>/ibunda.git
+git push -u origin main
+```
+
+Invite reviewers `@adnanimamhidayat` and `@febridk` on the GitLab project.
 
 ## Deployment (Vercel)
 
