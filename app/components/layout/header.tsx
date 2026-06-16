@@ -9,10 +9,11 @@ import { ThemeToggle } from "~/components/ui/theme-toggle";
 import { cn } from "~/lib/utils";
 
 const NAV_LINKS = [
-  { to: "/", label: "Beranda", end: true },
-  { to: "/psikolog", label: "List Psikolog" },
   { to: "/#layanan", label: "Konseling" },
-  { to: "/#testimoni", label: "Testimoni" },
+  { to: "/psikolog", label: "Tes Psikologi", end: false },
+  { to: "/#layanan", label: "Tentang Kami" },
+  { to: "/psikolog", label: "List Psikolog" },
+  { to: "/#layanan", label: "For Corporate", accent: "corporate" as const },
 ];
 
 export function Header() {
@@ -47,24 +48,29 @@ export function Header() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 border-b border-transparent bg-background/80 backdrop-blur transition-shadow",
+        "sticky top-0 z-50 border-b border-transparent bg-background/90 backdrop-blur transition-shadow",
         scrolled && "border-border shadow-sm",
       )}
     >
-      <Container className="flex h-16 items-center justify-between gap-4">
+      <Container className="flex h-16 items-center justify-between gap-3 lg:gap-6">
         <Logo />
 
-        <nav aria-label="Utama" className="hidden md:block">
-          <ul className="flex items-center gap-1">
+        <nav aria-label="Utama" className="hidden lg:block">
+          <ul className="flex items-center gap-0.5">
             {NAV_LINKS.map((link) => (
-              <li key={link.to}>
+              <li key={link.label}>
                 <NavLink
                   to={link.to}
                   end={link.end}
                   className={({ isActive }) =>
                     cn(
-                      "rounded-full px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
-                      isActive && "bg-primary-soft text-primary",
+                      "rounded-full px-3 py-2 text-sm font-medium transition-colors hover:bg-muted",
+                      link.accent === "corporate"
+                        ? "text-destructive hover:text-destructive"
+                        : "text-muted-foreground hover:text-foreground",
+                      isActive &&
+                        link.accent !== "corporate" &&
+                        "bg-primary-soft text-primary",
                     )
                   }
                 >
@@ -75,9 +81,9 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="hidden items-center gap-2 lg:flex">
           <ThemeToggle />
-          <Button asChild variant="ghost" size="sm">
+          <Button asChild variant="primary" size="sm">
             <Link to="/psikolog">Masuk</Link>
           </Button>
           <Button asChild variant="accent" size="sm">
@@ -85,8 +91,11 @@ export function Header() {
           </Button>
         </div>
 
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <ThemeToggle />
+          <Button asChild variant="accent" size="sm" className="hidden sm:inline-flex">
+            <Link to="/psikolog">Booking</Link>
+          </Button>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
@@ -107,23 +116,41 @@ export function Header() {
             aria-label="Tutup menu"
             tabIndex={-1}
             onClick={() => setOpen(false)}
-            className="fixed inset-0 top-16 z-40 bg-foreground/20 md:hidden"
+            className="fixed inset-0 top-16 z-40 bg-foreground/20 lg:hidden"
           />
           <div
             id="mobile-menu"
-            className="absolute inset-x-0 top-16 z-50 origin-top animate-[scale-in_0.2s_ease-out] border-b border-border bg-background p-4 shadow-lg md:hidden"
+            className="absolute inset-x-0 top-16 z-50 origin-top animate-[scale-in_0.2s_ease-out] border-b border-border bg-background p-4 shadow-lg lg:hidden"
           >
             <nav aria-label="Menu seluler">
               <ul className="flex flex-col gap-1">
+                <li>
+                  <NavLink
+                    to="/"
+                    end
+                    className={({ isActive }) =>
+                      cn(
+                        "block rounded-xl px-4 py-3 text-base font-medium text-foreground hover:bg-muted",
+                        isActive && "bg-primary-soft text-primary",
+                      )
+                    }
+                  >
+                    Beranda
+                  </NavLink>
+                </li>
                 {NAV_LINKS.map((link) => (
-                  <li key={link.to}>
+                  <li key={link.label}>
                     <NavLink
                       to={link.to}
-                      end={link.end}
                       className={({ isActive }) =>
                         cn(
-                          "block rounded-xl px-4 py-3 text-base font-medium text-foreground hover:bg-muted",
-                          isActive && "bg-primary-soft text-primary",
+                          "block rounded-xl px-4 py-3 text-base font-medium hover:bg-muted",
+                          link.accent === "corporate"
+                            ? "text-destructive"
+                            : "text-foreground",
+                          isActive &&
+                            link.accent !== "corporate" &&
+                            "bg-primary-soft text-primary",
                         )
                       }
                     >
@@ -134,7 +161,7 @@ export function Header() {
               </ul>
             </nav>
             <div className="mt-4 grid grid-cols-2 gap-3">
-              <Button asChild variant="outline">
+              <Button asChild variant="primary">
                 <Link to="/psikolog">Masuk</Link>
               </Button>
               <Button asChild variant="accent">

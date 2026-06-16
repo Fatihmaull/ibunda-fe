@@ -163,3 +163,31 @@ export const TagIcon = (p: IconProps) => (
     <circle cx="7.5" cy="7.5" r="1.2" fill="currentColor" />
   </Icon>
 );
+
+export const YoutubeIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <rect x="3" y="6" width="18" height="12" rx="3" />
+    <path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none" />
+  </Icon>
+);
+
+export const InstagramIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <rect x="4" y="4" width="16" height="16" rx="4" />
+    <circle cx="12" cy="12" r="3.5" />
+    <circle cx="17" cy="7" r="1" fill="currentColor" stroke="none" />
+  </Icon>
+);
+
+export const FacebookIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M14 8h2.5V5H14c-2.2 0-3.5 1.3-3.5 3.5V11H8v3h2.5v7H14v-7h2.8l.5-3H14v-2c0-.6.4-1 1-1z" />
+  </Icon>
+);
+
+export const PlayIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M10 8.5l6 3.5-6 3.5z" fill="currentColor" stroke="none" />
+  </Icon>
+);

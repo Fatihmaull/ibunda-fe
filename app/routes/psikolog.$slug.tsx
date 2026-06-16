@@ -12,6 +12,7 @@ import { Card } from "~/components/ui/card";
 import {
   ChevronRightIcon,
   MapPinIcon,
+  PlayIcon,
   ShieldIcon,
 } from "~/components/ui/icons";
 import { formatIDR } from "~/lib/utils";
@@ -72,7 +73,7 @@ export default function PsychologistDetail() {
               alt={`Foto ${p.name}`}
               width={144}
               height={144}
-              className="mx-auto h-32 w-32 rounded-3xl border border-border bg-muted object-cover"
+              className="mx-auto h-36 w-36 rounded-full border-4 border-border bg-muted object-cover"
             />
             <div className="mt-4">
               <Badge variant="accent">{p.category}</Badge>
@@ -110,6 +111,28 @@ export default function PsychologistDetail() {
         <div className="space-y-10">
           <section>
             <h2 className="text-2xl font-bold">Detail Psikolog</h2>
+
+            <div className="mt-4 overflow-hidden rounded-2xl border border-border bg-muted/40">
+              <div className="relative flex aspect-video items-center justify-center bg-brand-dark/90">
+                <img
+                  src={p.avatar}
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute inset-0 h-full w-full object-cover opacity-30"
+                />
+                <button
+                  type="button"
+                  className="relative z-10 inline-flex h-16 w-16 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-lg transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  aria-label="Putar video perkenalan psikolog"
+                >
+                  <PlayIcon className="h-7 w-7" />
+                </button>
+                <p className="absolute bottom-4 left-4 text-sm font-medium text-white">
+                  Video perkenalan {p.name.split(",")[0]}
+                </p>
+              </div>
+            </div>
+
             <div className="mt-4 flex flex-wrap gap-4 text-sm">
               <span className="inline-flex items-center gap-2 rounded-xl bg-muted px-3 py-2">
                 <ShieldIcon className="h-4 w-4 text-primary" />

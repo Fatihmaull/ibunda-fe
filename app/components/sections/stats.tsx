@@ -30,7 +30,7 @@ const STATS = [
 
 export function Stats() {
   return (
-    <section aria-label="Statistik Ibunda.id" className="border-b border-border bg-muted/40">
+    <section aria-label="Statistik Ibunda.id" className="border-b border-border bg-[#F3F4F6] dark:bg-muted/40">
       <Container className="grid grid-cols-2 gap-8 py-12 lg:grid-cols-4">
         {STATS.map((stat) => (
           <div key={stat.label} className="text-center sm:text-left">

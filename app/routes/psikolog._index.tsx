@@ -113,7 +113,7 @@ export default function PsychologistList() {
 
         <div className="mt-6">
           {isFiltering ? (
-            <ul className="grid gap-5 lg:grid-cols-2">
+            <ul className="grid gap-5">
               {Array.from({ length: 4 }).map((_, i) => (
                 <li key={i}>
                   <PsychologistCardSkeleton />
@@ -121,7 +121,7 @@ export default function PsychologistList() {
               ))}
             </ul>
           ) : psychologists.length > 0 ? (
-            <ul className="grid gap-5 lg:grid-cols-2">
+            <ul className="grid gap-5">
               {psychologists.map((p) => (
                 <li key={p.id}>
                   <PsychologistCard p={p} />

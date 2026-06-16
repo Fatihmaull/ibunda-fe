@@ -6,6 +6,7 @@ import { SiteShell } from "~/components/layout/site-shell";
 import { CtaBand } from "~/components/sections/cta-band";
 import { FeaturedPsychologists } from "~/components/sections/featured-psychologists";
 import { Hero } from "~/components/sections/hero";
+import { MobileApps } from "~/components/sections/mobile-apps";
 import { OtherServices } from "~/components/sections/other-services";
 import { Services } from "~/components/sections/services";
 import { Stats } from "~/components/sections/stats";
@@ -34,6 +35,7 @@ export default function Index() {
       <Hero />
       <Stats />
       <Services />
+      <MobileApps />
       <FeaturedPsychologists psychologists={featured} />
       <OtherServices />
       <Testimonials />

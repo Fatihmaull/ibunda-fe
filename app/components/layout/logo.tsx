@@ -14,20 +14,18 @@ export function Logo({
       to="/"
       onClick={onNavigate}
       className={cn(
-        "inline-flex items-center gap-2 rounded-lg text-xl font-extrabold tracking-tight",
+        "inline-flex items-center gap-2 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring",
         className,
       )}
       aria-label="Ibunda.id beranda"
     >
       <span
         aria-hidden="true"
-        className="grid h-9 w-9 place-items-center rounded-xl bg-primary text-primary-foreground"
+        className="font-[Pacifico,cursive] text-2xl leading-none text-primary sm:text-[1.75rem]"
       >
-        ib
+        Ibunda
       </span>
-      <span>
-        Ibunda<span className="text-accent">.id</span>
-      </span>
+      <span className="sr-only">.id</span>
     </Link>
   );
 }
