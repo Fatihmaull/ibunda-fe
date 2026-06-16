@@ -1,0 +1,16 @@
+node_modules
+
+/.cache
+/build
+/.vercel
+/.netlify
+.env
+.env.*
+!.env.example
+
+*.log
+.DS_Store
+.eslintcache
+
+# Locally-installed skills.sh content (third-party); usage documented in docs/skills.md
+.agents
