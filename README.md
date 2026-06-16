@@ -2,7 +2,7 @@
 
 A responsive recreation of selected [Ibunda.id](https://ibunda.id) pages, built with **React + Remix v2**. The project slices the existing UI and layers on thoughtful, rational UX improvements.
 
-> Live demo: _add your Vercel URL here after deploy_
+> Live demo: https://ibunda-tau.vercel.app
 
 ## Pages
 
@@ -65,6 +65,11 @@ npm run build      # production build (Remix + Vercel preset)
 npm run typecheck  # tsc --noEmit
 npm run lint       # eslint
 ```
+
+## Submission
+
+- **Live URL:** https://ibunda-tau.vercel.app
+- **GitLab:** push this repo and invite `@adnanimamhidayat` and `@febridk` as reviewers.
 
 ## Deployment (Vercel)
 
